@@ -1,0 +1,30 @@
+{
+  "name": "maganghub-digital-id",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.1",
+    "@supabase/supabase-js": "^2.49.4",
+    "lucide-react": "^0.513.0",
+    "qrcode.react": "^4.2.0",
+    "html-to-image": "^1.11.11",
+    "file-saver": "^2.0.5",
+    "jszip": "^3.10.1",
+    "framer-motion": "^12.12.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.5.2",
+    "vite": "^6.3.5",
+    "tailwindcss": "^4.1.8",
+    "@tailwindcss/vite": "^4.1.8",
+    "autoprefixer": "^10.4.21"
+  }
+}
