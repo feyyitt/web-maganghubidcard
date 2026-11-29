@@ -6,7 +6,7 @@ Di Vercel: **Project → Settings → Environment Variables**, tambahkan:
 
 - `VITE_SUPABASE_URL` = `https://project-ref.supabase.co`
 - `VITE_SUPABASE_ANON_KEY` = publishable key Supabase
-- `VITE_PRODUCTION_URL` = URL domain produksi Vercel, misalnya `https://maganghub-digital-id.vercel.app`
+- `VITE_PRODUCTION_URL` = `https://web-maganghubidcard.vercel.app`
 
 Aktifkan ketiganya untuk Production. Jangan tambahkan `service_role` key atau secret key Supabase.
 
