@@ -43,9 +43,14 @@ export default function LoginPage() {
       await signIn(email, password);
       navigate('/dashboard', { replace: true });
     } catch (err) {
-      setError(
-        err?.message || 'Email atau kata sandi salah. Silakan coba lagi.'
-      );
+      const message = err?.message || '';
+      if (/invalid api key/i.test(message)) {
+        setError(
+          'API key Supabase di environment Vercel salah, berbeda project, atau belum memuat redeploy terbaru.'
+        );
+      } else {
+        setError(message || 'Email atau kata sandi salah. Silakan coba lagi.');
+      }
     } finally {
       setSubmitting(false);
     }
