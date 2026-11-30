@@ -48,6 +48,10 @@ export default function LoginPage() {
         setError(
           'API key Supabase di environment Vercel salah, berbeda project, atau belum memuat redeploy terbaru.'
         );
+      } else if (/invalid path specified/i.test(message)) {
+        setError(
+          'URL Supabase tidak boleh menyertakan /rest/v1. Gunakan URL project tanpa /rest/v1, lalu redeploy.'
+        );
       } else {
         setError(message || 'Email atau kata sandi salah. Silakan coba lagi.');
       }
