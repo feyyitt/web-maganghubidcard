@@ -8,9 +8,11 @@ import {
   AlertCircle,
   QrCode,
   UserPlus,
+  LoaderCircle,
+  CheckCircle2,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { isSupabaseConfigured } from '../lib/supabase';
+import { isSupabaseConfigured, supabase } from '../lib/supabase';
 import { APP_NAME } from '../lib/constants';
 import FloatingElements from '../components/ui/FloatingElements';
 
@@ -22,8 +24,10 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const [loginPhase, setLoginPhase] = useState('');
+  const [welcomeName, setWelcomeName] = useState('');
 
-  if (user) {
+  if (user && !loginPhase) {
     return <Navigate to="/dashboard" replace />;
   }
 
@@ -39,10 +43,44 @@ export default function LoginPage() {
     }
 
     setSubmitting(true);
+    setLoginPhase('checking');
     try {
-      await signIn(email, password);
+      const { user: signedInUser } = await signIn(email, password);
+      let displayName =
+        signedInUser?.user_metadata?.full_name ||
+        signedInUser?.user_metadata?.name ||
+        '';
+
+      if (!displayName && signedInUser?.id) {
+        try {
+          const { data: profile } = await supabase
+            .from('profiles')
+            .select('full_name')
+            .eq('id', signedInUser.id)
+            .maybeSingle();
+          displayName = profile?.full_name || '';
+        } catch {
+          displayName = '';
+        }
+      }
+
+      if (!displayName || displayName.includes('@')) {
+        displayName = email
+          .trim()
+          .split('@')[0]
+          .replace(/[._+-]?\d+.*$/, '')
+          .replace(/[._+-]+/g, ' ');
+      }
+
+      const firstName = displayName.trim().split(/\s+/)[0] || 'Peserta';
+      setWelcomeName(
+        firstName.charAt(0).toLocaleUpperCase('id-ID') + firstName.slice(1)
+      );
+      setLoginPhase('welcome');
+      await new Promise((resolve) => setTimeout(resolve, 1100));
       navigate('/dashboard', { replace: true });
     } catch (err) {
+      setLoginPhase('');
       const message = err?.message || '';
       if (/invalid api key/i.test(message)) {
         setError(
@@ -163,6 +201,41 @@ export default function LoginPage() {
           </p>
         </div>
       </div>
+
+      {loginPhase && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#081425]/90 px-6 backdrop-blur-md"
+          role="status"
+          aria-live="polite"
+        >
+          <div className="w-full max-w-xs text-center">
+            <div className="relative mx-auto mb-7 flex h-16 w-16 items-center justify-center">
+              <span className="absolute inset-0 rounded-full border border-white/15" />
+              {loginPhase === 'welcome' ? (
+                <CheckCircle2 className="h-12 w-12 text-[#9ed5ff] animate-fade-in-up" />
+              ) : (
+                <LoaderCircle className="h-12 w-12 animate-spin text-[#9ed5ff]" />
+              )}
+            </div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">
+              MagangHub Digital ID
+            </p>
+            <h2 className="mt-2 text-xl font-bold text-white">
+              {loginPhase === 'welcome'
+                ? `Selamat datang, ${welcomeName}`
+                : 'Memeriksa akun'}
+            </h2>
+            <p className="mt-2 text-sm text-white/65">
+              {loginPhase === 'welcome'
+                ? 'Menyiapkan dashboard peserta...'
+                : 'Mohon tunggu sebentar'}
+            </p>
+            <div className="mx-auto mt-6 h-1 w-32 overflow-hidden rounded-full bg-white/10">
+              <span className="block h-full w-1/2 animate-pulse rounded-full bg-[#9ed5ff]" />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

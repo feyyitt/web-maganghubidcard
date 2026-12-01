@@ -1,6 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 
-const rawUrl = String(import.meta.env.VITE_SUPABASE_URL || '')
+const rawUrl = String(import.meta.env. VITE_SUPABASE_URL || '')
   .trim()
   .replace(/\/rest\/v1\/?$/i, '')
   .replace(/\/+$/, '');

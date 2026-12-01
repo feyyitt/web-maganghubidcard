@@ -32,14 +32,16 @@ Di Supabase: **Authentication → URL Configuration**:
 
 Simpan perubahan sebelum menguji login dan daftar akun pada domain produksi.
 
-## 4. Deploy
+## 4. Database
 
-Karena folder ini belum terhubung ke Git atau Vercel CLI, opsi paling sederhana:
+Untuk setup database baru, jalankan skrip berikut di Supabase SQL Editor secara berurutan:
 
-1. Push/project folder ke GitHub.
-2. Di Vercel pilih **Add New → Project**.
-3. Import repository GitHub.
-4. Framework preset: Vite.
-5. Build command: `npm run build`.
-6. Output directory: `dist`.
-7. Tambahkan environment variables lalu deploy.
+1. `supabase-schema.sql`
+2. `supabase-open-registration.sql`
+3. `supabase-coordinator.sql`
+
+## 5. Deploy
+
+Repository GitHub: `https://github.com/feyyitt/web-maganghubidcard`.
+
+Push ke branch `main` memicu deployment otomatis jika integrasi GitHub Vercel aktif. Build command `npm run build`; output directory `dist`.

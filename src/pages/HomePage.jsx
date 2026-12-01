@@ -10,9 +10,7 @@ import {
 } from 'lucide-react';
 import {
   APP_NAME,
-  BATCH_NAME,
   INSTITUTION_NAME,
-  PROGRAM_NAME,
 } from '../lib/constants';
 import { useAuth } from '../context/AuthContext';
 

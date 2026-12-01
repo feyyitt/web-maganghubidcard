@@ -8,13 +8,6 @@ export const PRODUCTION_URL =
 export const APP_NAME = 'MagangHub Digital ID';
 export const INSTITUTION_NAME = 'Balai Bahasa Provinsi Sulawesi Utara';
 export const BATCH_NAME = 'Batch 3';
-export const PROGRAM_NAME = 'Program Magang MBKM';
-
-// Participant codes for participants
-export const PARTICIPANT_CODES = Array.from(
-  { length: 12 },
-  (_, i) => `peserta-${String(i + 1).padStart(2, '0')}`
-);
 
 // Status options
 export const STATUS_OPTIONS = [
