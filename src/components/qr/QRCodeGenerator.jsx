@@ -1,14 +1,14 @@
 import { QRCodeCanvas } from 'qrcode.react';
 import { QR_CONFIG } from '../../lib/constants';
-import { LOGO_PLACEHOLDER } from '../../assets/logo-placeholder';
 
 export default function QRCodeGenerator({
   value,
   size = QR_CONFIG.size,
   includeLogo = true,
-  logoSrc = LOGO_PLACEHOLDER,
+  logoSrc = '/maganghub-logo-horizontal.png',
 }) {
-  const logoSize = Math.round(size * QR_CONFIG.logoSizeRatio);
+  const logoWidth = Math.round(size * QR_CONFIG.logoWidthRatio);
+  const logoHeight = Math.round(logoWidth / QR_CONFIG.logoAspectRatio);
 
   return (
     <QRCodeCanvas
@@ -22,8 +22,8 @@ export default function QRCodeGenerator({
         includeLogo && logoSrc
           ? {
               src: logoSrc,
-              height: logoSize,
-              width: logoSize,
+              height: logoHeight,
+              width: logoWidth,
               excavate: true,
             }
           : undefined

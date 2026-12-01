@@ -20,7 +20,8 @@ export const QR_CONFIG = {
   size: 280,
   exportSize: 1024,
   errorCorrectionLevel: 'H',
-  logoSizeRatio: 0.22,
+  logoWidthRatio: 0.42,
+  logoAspectRatio: 4.6875,
   fgColor: '#0A1628',
   bgColor: '#FFFFFF',
 };
