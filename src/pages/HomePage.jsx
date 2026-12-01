@@ -38,8 +38,12 @@ export default function HomePage() {
       {/* Top Navigation */}
       <nav className="relative z-10 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-lg bg-[#1769aa] flex items-center justify-center shadow-md">
-            <QrCode className="w-5 h-5 text-white" />
+          <div className="w-10 h-10 rounded-lg bg-white p-1.5 shadow-md">
+            <img
+              src="/maganghub-icon.png"
+              alt="MagangHub"
+              className="h-full w-full object-contain"
+            />
           </div>
           <div>
             <span className="text-sm font-bold text-white block leading-tight">

@@ -6,7 +6,6 @@ import {
   Mail,
   Lock,
   AlertCircle,
-  QrCode,
   UserPlus,
   LoaderCircle,
   CheckCircle2,
@@ -113,8 +112,12 @@ export default function LoginPage() {
 
         <div className="glass rounded-3xl p-7 sm:p-8 shadow-2xl">
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-11 h-11 rounded-2xl bg-gradient-accent flex items-center justify-center shadow-lg shadow-electric-blue/30">
-              <QrCode className="w-6 h-6 text-white" />
+            <div className="w-11 h-11 rounded-xl bg-white p-1.5 shadow-md">
+              <img
+                src="/maganghub-icon.png"
+                alt="MagangHub"
+                className="h-full w-full object-contain"
+              />
             </div>
             <div>
               <h1 className="text-xl font-bold text-white">Masuk Peserta</h1>
